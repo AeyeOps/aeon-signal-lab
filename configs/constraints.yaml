@@ -1,0 +1,10 @@
+# Toggle constraints and parameters
+constraints:
+  time_windows: true
+  hos: true
+  capacity: true
+  compatibility: true
+  contamination: true
+params:
+  max_compartment_overfill_pct: 0.0
+  min_level_pct_after_delivery: 0.0

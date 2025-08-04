@@ -1,0 +1,8 @@
+# Objective weights (sum unconstrained; engine normalizes)
+service: 1.0
+no_dry_outs: 2.0
+empty_miles: -1.0
+utilization: 0.5
+margin: 0.5
+position_value: 0.3
+stockout_risk: -2.0

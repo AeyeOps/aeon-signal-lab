@@ -1,0 +1,7 @@
+env:
+  seed: 7
+  num_depots: 3
+  num_vehicles: 12
+  grid_size: 60
+lr: 0.001
+episodes: 10

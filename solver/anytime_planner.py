@@ -51,7 +51,11 @@ class AnytimePlanner:
         V = max(1, len(vehicles))
         used = set()
         # ensure at least one route per vehicle if tasks available
-        rounds = max(1, min(V, len(prio)))
+        rounds = min(V, max(1, len(prio)))
+        # pick distinct seeds for first min(V, len(prio)) vehicles
+        seed_ids = [t.get('id') for _, t in prio][:rounds]
+        # build a map of task id -> task for quick lookup
+        task_by_id = {t.get('id'): t for _, t in prio}
         for i in range(rounds):
             try:
                 veh = vehicles[i % V]
@@ -64,6 +68,48 @@ class AnytimePlanner:
             total_hours = 0.0
             previous_product = veh.get("last_product")
             assigned = False
+            # seed with distinct id if available
+            seed_task = task_by_id.get(seed_ids[i]) if i < len(seed_ids) else None
+            if seed_task and seed_task.get('id') not in used:
+                tws = seed_task.get("window") if isinstance(seed_task.get("window"), dict) else None
+            else:
+                seed_task = None
+            if not seed_task:
+                for _, cand in prio:
+                    if cand.get('id') not in used:
+                        seed_task = cand
+                        tws = cand.get("window") if isinstance(cand.get("window"), dict) else None
+                        break
+            if seed_task:
+                site_loc = seed_task.get("location") or {}
+                a = (current_loc.get('lat',0.0), current_loc.get('lon',0.0))
+                b = (site_loc.get('lat',0.0), site_loc.get('lon',0.0))
+                travel_minutes = dm.time_min(a,b, speed_kmph=AVG_SPEED_KMPH)
+                travel_hours = travel_minutes / 60.0
+                eta = int((tws.get("start", 0) if tws else 0) + (total_hours + travel_hours) * 60)
+                selected = seed_task.get("_terminal") or (terminals[0] if terminals else {})
+                hours_list = selected.get("hours", []) if isinstance(selected, dict) else []
+                if hours_list and not any(w.get("start", 0) <= eta <= w.get("end", 0) for w in hours_list):
+                    continue
+                dwell = 0.25
+                needed_hours = travel_hours + dwell
+                if remaining_hours >= needed_hours:
+                    used.add(seed_task.get('id'))
+                    route_stops.append({
+                        "type": "deliver",
+                        "site_id": seed_task.get("site_id"),
+                        "product": seed_task.get("product"),
+                        "quantity": seed_task.get("quantity", 0.0),
+                        "window": (tws.get("start", 0), tws.get("end", 0)) if tws else None,
+                        "eta": eta,
+                    })
+                    total_hours += needed_hours
+                    remaining_hours -= needed_hours
+                    current_loc = site_loc
+                    previous_product = seed_task.get("product")
+                    assigned = True
+                    break
+            # then chain greedily
             for j, (_, task) in enumerate(prio):
                 if task.get('id') in used:
                     continue

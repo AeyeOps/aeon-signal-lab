@@ -2,8 +2,9 @@ import json
 import csv
 from pathlib import Path
 from typing import Dict, List
+from .base import Adapter
 
-class PLCShadowLocal:
+class PLCShadowLocal(Adapter):
     def __init__(self, base_path: str):
         self.base = Path(base_path)
 

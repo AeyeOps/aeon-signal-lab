@@ -1,38 +1,82 @@
-# ÆON Signal Lab
+# Aeon Signal Lab
 
-A minimal, extensible scaffold for DRL + signal-driven fuel logistics optimization.
+**Status: Work in Progress**
 
-Scope
-- Virtual scheduler for fuel transport: multi-load/multi-drop/multi-compartment VRP with anytime reoptimization
-- Human-in-the-loop: propose optimal schedules; dispatchers review/approve; full audit + rollback
+A fuel logistics optimization system that combines Deep Reinforcement Learning (DRL) with signal-driven optimization for multi-vehicle route planning (VRP). The system handles multi-load/multi-drop/multi-compartment scenarios with real-time reoptimization.
 
-Structure
-- env/: logistics env (depots, vehicles, orders, tanks, terminals)
-- signals/: pluggable providers (VMI/tanks, traffic, weather, racks, economics)
-- solver/: anytime planner (LNS + RL-guided repair) + compartment allocator
-- validator/: constraints (HOS, windows, compatibility, contamination)
-- scoring/: objectives (no-dryouts, empty-miles, utilization, margin)
-- ops/: reopt engine, triggers, plan cache, shadow comparator
-- ui/: proposed-schedule JSON + diff view; approval API
-- metrics/: KPIs and dashboards
-- configs/: YAML configs (weights, constraints)
-- tests/: scenario packs and e2e
+## Overview
 
-Quick start
-- python3 -m venv .venv && source .venv/bin/activate
-- pip install -r requirements.txt
-- pytest -q
+This project implements an advanced logistics optimization platform designed to:
+- Optimize fuel delivery routes across multiple vehicles and terminals
+- Handle complex constraints including time windows, vehicle capacities, and driver hours of service
+- Provide real-time reoptimization based on changing conditions
+- Integrate with existing PLC (Programmable Logic Controller) systems
 
-Run API
-- export AEO_API_KEY=dev-key
-- uvicorn ui.app:app --reload
-- POST /plan with X-API-Key header; dashboard at GET /dashboard
+## Architecture
 
-PLC local loader
-- python scripts/load_plc_local.py --base path/to/data_dir
-- expects orders|tanks|vehicles|drivers|terminals.(json|csv)
+The system follows a modular architecture with clear separation of concerns:
 
-Principles
-- Minimal, deterministic cores with explicit stochastic models for dwell/drive/queues
-- Clear adapters boundaries; no secrets in logs; reproducible runs
-- Prefer declarative configs and small composable modules
+- **State Management**: Unified logistics state representation
+- **Adapter Layer**: Plugin-based data source integration
+- **Solver Engine**: Multiple optimization algorithms including Large Neighborhood Search
+- **Validation & Scoring**: Multi-objective optimization with configurable weights
+- **Operations Layer**: Plan persistence, approval workflows, and audit trails
+- **Signal Generation**: Synthetic data generation for testing and simulation
+
+## Key Features
+
+- Multi-vehicle route optimization with compartment allocation
+- Time window and capacity constraint handling
+- Driver hours of service (HOS) compliance
+- Real-time plan adaptation and reoptimization
+- Integration with legacy PLC systems
+- Configurable multi-objective scoring
+- Comprehensive validation and constraint checking
+
+## Installation
+
+```bash
+# Create virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+## Quick Start
+
+```bash
+# Start the API server
+export AEO_API_KEY=dev-key
+uvicorn ui.app:app --reload
+
+# Run tests
+pytest -q
+
+# Generate an optimized plan from PLC data
+python scripts/load_plc_local.py --base path/to/data_dir
+```
+
+## Project Status
+
+This project is actively under development. Core functionality is being implemented and tested. APIs and interfaces may change as the system evolves.
+
+### Current Focus Areas
+- Core optimization algorithms
+- PLC system integration
+- API development and testing
+- Performance optimization
+- Documentation and examples
+
+## Contributing
+
+As this project is in active development, please check with maintainers before submitting pull requests.
+
+## License
+
+To be determined.
+
+## Contact
+
+For questions or more information about this project, please open an issue in the repository.

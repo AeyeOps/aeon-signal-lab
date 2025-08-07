@@ -204,3 +204,6 @@ config.ini
 .env.local
 .env.production
 secrets.yaml
+
+# Crush working dir
+.crush/

@@ -1,9 +1,9 @@
-from typing import Dict, Optional
+from typing import Any, Dict
 
-_CACHE: Dict[str, Dict] = {}
+_CACHE: Dict[str, Any] = {}
 
-def put(key: str, plan: Dict) -> None:
-    _CACHE[key] = plan
-
-def get(key: str) -> Optional[Dict]:
+def get(key: str) -> Any:
     return _CACHE.get(key)
+
+def put(key: str, value: Any) -> None:
+    _CACHE[key] = value

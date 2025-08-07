@@ -22,11 +22,12 @@ def check_time_windows(plan: Dict, state: Dict) -> List[Violation]:
 
 def check_hos(plan: Dict, state: Dict) -> List[Violation]:
     v: List[Violation] = []
+    max_shift = float(state.get('constraints', {}).get('max_shift_hours', 14.0))
     for r in plan.get("routes", []):
-        hrs = r.get("hours_used", 0.0)
-        rem = r.get("driver_hours_remaining", 24.0)
-        if hrs > rem:
-            v.append(Violation(name="hos", detail=f"route {r.get('id')} uses {hrs} > remaining {rem}"))
+        hrs = float(r.get("hours_used", 0.0))
+        rem = float(r.get("driver_hours_remaining", 24.0))
+        if hrs > rem or hrs > max_shift:
+            v.append(Violation(name="hos", detail=f"route {r.get('id')} uses {hrs}h; rem {rem}h; max {max_shift}h"))
     return v
 
 
@@ -38,6 +39,12 @@ def check_capacity(plan: Dict, state: Dict) -> List[Violation]:
         for prod, qty in load.items():
             if qty > cap.get(prod, 0.0) + 1e-6:
                 v.append(Violation(name="capacity", detail=f"route {r.get('id')} {prod} {qty}>{cap.get(prod,0.0)}"))
+        # per-stop quantity should not exceed product capacity
+        for s in r.get('stops', []):
+            p = s.get('product')
+            q = float(s.get('quantity', 0.0))
+            if p in cap and q > cap.get(p, 0.0) + 1e-6:
+                v.append(Violation(name="capacity", detail=f"route {r.get('id')} stop exceeds compartment cap for {p}"))
     return v
 
 

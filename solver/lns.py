@@ -2,7 +2,10 @@ from typing import Dict, List
 import time
 import random
 from .anytime_planner import AnytimePlanner
-from .operators import relocate, two_opt
+from .operators import relocate, two_opt, swap
+from .sharding import shard_by_geo
+from .stitching import stitch
+from typing import Callable
 from scoring.engine import score_plan, load_objectives
 
 class LNSPlanner:
@@ -32,9 +35,13 @@ class LNSPlanner:
         plan['routes'] = new_routes
         return plan
 
-    def plan(self, state: dict) -> Dict:
+    def plan(self, state: dict, repair: Callable[[Dict, Dict], Dict] | None = None) -> Dict:
         start = time.time()
-        best = self._reassign_vehicles(self.seed.plan(state), state)
+        shard_states = shard_by_geo(state, k=2)
+        shard_plans = [self._reassign_vehicles(self.seed.plan(s), s) for s in shard_states]
+        best = stitch(shard_plans)
+        if repair:
+            best = repair(best, state)
         try:
             weights = load_objectives("configs/objectives.yaml")
         except Exception:
@@ -46,8 +53,11 @@ class LNSPlanner:
             cand_state = self._destroy(state, fraction=0.2 + 0.2 * random.random())
             cand = self._reassign_vehicles(self.seed.plan(cand_state), state)
             # destroy/repair ops
-            if random.random() < 0.5:
+            r = random.random()
+            if r < 0.34:
                 cand = relocate(cand)
+            elif r < 0.67:
+                cand = swap(cand)
             else:
                 cand = two_opt(cand)
             cand_score = score_plan(cand, state, weights).get("total", 0.0)

@@ -1,0 +1,626 @@
+{
+    "orders": [
+        {
+            "id": "o_60_0",
+            "site_id": "S86",
+            "product": "G",
+            "quantity": 11.815702452518497,
+            "window": {
+                "start": 60,
+                "end": 180
+            },
+            "location": {
+                "lat": 0.1558388161742894,
+                "lon": -0.2730378524657342
+            }
+        },
+        {
+            "id": "o_60_1",
+            "site_id": "S69",
+            "product": "G",
+            "quantity": 8.924527285263611,
+            "window": {
+                "start": 60,
+                "end": 180
+            },
+            "location": {
+                "lat": 0.3737883371698949,
+                "lon": -0.07368624219140307
+            }
+        },
+        {
+            "id": "o_60_2",
+            "site_id": "S33",
+            "product": "D",
+            "quantity": 4.296873698509564,
+            "window": {
+                "start": 60,
+                "end": 180
+            },
+            "location": {
+                "lat": -0.5533776180105008,
+                "lon": -0.12401813404357087
+            }
+        },
+        {
+            "id": "o_60_3",
+            "site_id": "S53",
+            "product": "G",
+            "quantity": 8.33896056149343,
+            "window": {
+                "start": 60,
+                "end": 180
+            },
+            "location": {
+                "lat": 0.9958192617665507,
+                "lon": -0.04297648794555364
+            }
+        },
+        {
+            "id": "o_60_4",
+            "site_id": "S17",
+            "product": "D",
+            "quantity": 10.560545082086179,
+            "window": {
+                "start": 60,
+                "end": 180
+            },
+            "location": {
+                "lat": 0.7762179266098277,
+                "lon": 0.17513935852559448
+            }
+        },
+        {
+            "id": "o_60_5",
+            "site_id": "S4",
+            "product": "G",
+            "quantity": 11.095789710941396,
+            "window": {
+                "start": 60,
+                "end": 180
+            },
+            "location": {
+                "lat": 0.8507591707386655,
+                "lon": 0.5695925058063809
+            }
+        },
+        {
+            "id": "o_60_6",
+            "site_id": "S71",
+            "product": "D",
+            "quantity": 8.70810398627782,
+            "window": {
+                "start": 60,
+                "end": 180
+            },
+            "location": {
+                "lat": -0.5705799914469731,
+                "lon": 0.5050945102520086
+            }
+        },
+        {
+            "id": "o_60_7",
+            "site_id": "S17",
+            "product": "G",
+            "quantity": 4.883632078383389,
+            "window": {
+                "start": 60,
+                "end": 180
+            },
+            "location": {
+                "lat": -0.9430901652459664,
+                "lon": -0.08854448621311639
+            }
+        }
+    ],
+    "tanks": [
+        {
+            "site_id": "S1",
+            "product": "D",
+            "level_pct": 19.269477965267345,
+            "burn_rate_per_hour": 1.7785687801429804,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S2",
+            "product": "G",
+            "level_pct": 24.390731217265877,
+            "burn_rate_per_hour": 1.0766611658641385,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S3",
+            "product": "G",
+            "level_pct": 51.79667987265194,
+            "burn_rate_per_hour": 1.652470443639349,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S4",
+            "product": "D",
+            "level_pct": 48.20664538672727,
+            "burn_rate_per_hour": 0.8976670373504108,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S5",
+            "product": "D",
+            "level_pct": 62.297924046526795,
+            "burn_rate_per_hour": 0.8983180430173785,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S6",
+            "product": "G",
+            "level_pct": 53.37337394034534,
+            "burn_rate_per_hour": 1.6074509064057687,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S7",
+            "product": "G",
+            "level_pct": 33.247674938518216,
+            "burn_rate_per_hour": 1.7358346544540217,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S8",
+            "product": "G",
+            "level_pct": 89.78895932804822,
+            "burn_rate_per_hour": 1.2906432290490097,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S9",
+            "product": "G",
+            "level_pct": 84.99360114715343,
+            "burn_rate_per_hour": 1.957482042968827,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S10",
+            "product": "D",
+            "level_pct": 88.7207771215166,
+            "burn_rate_per_hour": 0.605474322551777,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S11",
+            "product": "D",
+            "level_pct": 63.69954039322413,
+            "burn_rate_per_hour": 1.7190619044819946,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S12",
+            "product": "D",
+            "level_pct": 25.089288195230875,
+            "burn_rate_per_hour": 0.5473435698579234,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S13",
+            "product": "G",
+            "level_pct": 33.7873578825451,
+            "burn_rate_per_hour": 0.6424269021865058,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S14",
+            "product": "G",
+            "level_pct": 89.64895558966339,
+            "burn_rate_per_hour": 0.9494746620678931,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S15",
+            "product": "G",
+            "level_pct": 43.303934485769545,
+            "burn_rate_per_hour": 1.8050214910885551,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S16",
+            "product": "D",
+            "level_pct": 32.6571317387774,
+            "burn_rate_per_hour": 1.1220406610707951,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S17",
+            "product": "G",
+            "level_pct": 11.983504805852824,
+            "burn_rate_per_hour": 1.6631112878310834,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S18",
+            "product": "G",
+            "level_pct": 89.75530856771094,
+            "burn_rate_per_hour": 0.644810032897351,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S19",
+            "product": "D",
+            "level_pct": 17.338761940474747,
+            "burn_rate_per_hour": 1.5871599613892133,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S20",
+            "product": "G",
+            "level_pct": 71.43876835931157,
+            "burn_rate_per_hour": 0.931756781525843,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S21",
+            "product": "D",
+            "level_pct": 48.952848944049975,
+            "burn_rate_per_hour": 0.5797118328035166,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S22",
+            "product": "D",
+            "level_pct": 27.51533236541296,
+            "burn_rate_per_hour": 1.3792913259849262,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S23",
+            "product": "G",
+            "level_pct": 88.11667372948627,
+            "burn_rate_per_hour": 1.8240420420543617,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S24",
+            "product": "G",
+            "level_pct": 73.82743366063875,
+            "burn_rate_per_hour": 0.6751485742555876,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S25",
+            "product": "D",
+            "level_pct": 44.0549038669901,
+            "burn_rate_per_hour": 1.810446184199703,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S26",
+            "product": "G",
+            "level_pct": 11.718263849559865,
+            "burn_rate_per_hour": 1.8081948385488107,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S27",
+            "product": "D",
+            "level_pct": 65.49448718529429,
+            "burn_rate_per_hour": 1.3030372384994826,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S28",
+            "product": "G",
+            "level_pct": 43.502505179340766,
+            "burn_rate_per_hour": 1.8873441033784502,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S29",
+            "product": "D",
+            "level_pct": 67.95339975307233,
+            "burn_rate_per_hour": 1.499975829364756,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S30",
+            "product": "D",
+            "level_pct": 60.18601685637055,
+            "burn_rate_per_hour": 0.5781961213886856,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S31",
+            "product": "D",
+            "level_pct": 45.1150243342777,
+            "burn_rate_per_hour": 0.7110934958850011,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S32",
+            "product": "D",
+            "level_pct": 86.07579294563669,
+            "burn_rate_per_hour": 1.216057207392589,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S33",
+            "product": "D",
+            "level_pct": 11.426020837770851,
+            "burn_rate_per_hour": 1.6325975868270763,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S34",
+            "product": "G",
+            "level_pct": 79.70024792071165,
+            "burn_rate_per_hour": 0.7188275212592155,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S35",
+            "product": "G",
+            "level_pct": 76.76743245040092,
+            "burn_rate_per_hour": 1.1355499600044099,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S36",
+            "product": "G",
+            "level_pct": 84.45673253833857,
+            "burn_rate_per_hour": 0.8385437981659216,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S37",
+            "product": "G",
+            "level_pct": 81.1921399002108,
+            "burn_rate_per_hour": 1.2831014174567978,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S38",
+            "product": "G",
+            "level_pct": 87.90322545888614,
+            "burn_rate_per_hour": 0.6339896031112069,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S39",
+            "product": "G",
+            "level_pct": 67.1629011844409,
+            "burn_rate_per_hour": 0.5672110899823091,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S40",
+            "product": "G",
+            "level_pct": 73.09014115062074,
+            "burn_rate_per_hour": 0.9839136871568516,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S41",
+            "product": "G",
+            "level_pct": 56.02577451909026,
+            "burn_rate_per_hour": 1.567856300151463,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S42",
+            "product": "G",
+            "level_pct": 38.01192049236736,
+            "burn_rate_per_hour": 1.1550135787188782,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S43",
+            "product": "G",
+            "level_pct": 73.01743557678081,
+            "burn_rate_per_hour": 1.3768240642010667,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S44",
+            "product": "D",
+            "level_pct": 21.43857684203538,
+            "burn_rate_per_hour": 0.5977439178470363,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S45",
+            "product": "G",
+            "level_pct": 21.3409485851403,
+            "burn_rate_per_hour": 0.6391110660484327,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S46",
+            "product": "D",
+            "level_pct": 51.057766925663316,
+            "burn_rate_per_hour": 1.2054996050163356,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S47",
+            "product": "G",
+            "level_pct": 50.411359811013426,
+            "burn_rate_per_hour": 1.7871326807743944,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S48",
+            "product": "G",
+            "level_pct": 21.225419570223274,
+            "burn_rate_per_hour": 0.5406470447573559,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S49",
+            "product": "D",
+            "level_pct": 71.74216773332863,
+            "burn_rate_per_hour": 0.8829110697799442,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        },
+        {
+            "site_id": "S50",
+            "product": "G",
+            "level_pct": 85.26841357923574,
+            "burn_rate_per_hour": 1.1939054997067453,
+            "critical_pct": 10.0,
+            "target_pct": 80.0
+        }
+    ],
+    "vehicles": [
+        {
+            "id": "V1",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V2",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V3",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V4",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V5",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V6",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V7",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V8",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V9",
+            "compartments": {
+                "D": 12000
+            }
+        },
+        {
+            "id": "V10",
+            "compartments": {
+                "D": 12000
+            }
+        }
+    ],
+    "drivers": [
+        {
+            "id": "DR1",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR2",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR3",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR4",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR5",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR6",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR7",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR8",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR9",
+            "hours_remaining": 8.0
+        },
+        {
+            "id": "DR10",
+            "hours_remaining": 8.0
+        }
+    ],
+    "meta": {
+        "t": 60,
+        "step": 1
+    }
+}

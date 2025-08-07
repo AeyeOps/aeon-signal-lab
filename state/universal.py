@@ -20,6 +20,11 @@ class Vehicle:
     home_base: Location
     compartments: Dict[str, float]  # product -> capacity
     current_load: Dict[str, float] = field(default_factory=dict)
+    last_product: str | None = None
+    max_payload_kg: float | None = None
+    hose_count: int | None = None
+    discharge_lpm: float | None = None
+    axle_limit_kg: float | None = None
 
 @dataclass
 class Driver:
@@ -35,6 +40,7 @@ class Terminal:
     location: Location
     hours: List[TimeWindow]
     product_inventory: Dict[str, float]
+    price_index: float | None = None
     queue_length_est: float = 0.0
 
 @dataclass
